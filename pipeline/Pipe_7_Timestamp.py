@@ -45,6 +45,9 @@ def continue_timestamps(old_csv: str | None, new_csv: str, output_path: str):
     df_final = df_new_rev.iloc[::-1].reset_index(drop=True)
     df_final.to_csv(output_path, index=False)
     print(f"✅ New CSV timestamps continued and saved to {output_path}")
+    if df_final.empty:
+        print("ℹ️ No new rows to timestamp.")
+        return
     print(f"🕓 Bottom row: {df_final['fake_date'].iloc[-1]}, Top row: {df_final['fake_date'].iloc[0]}")
 
 
